@@ -126,13 +126,15 @@ details div{margin-top:10px;color:var(--ink);font-size:15px;display:grid;gap:6px
 /* HDSD */
 .models{display:grid;gap:10px}
 .model{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;padding:14px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(10,55,108,.06);transition:transform .2s,box-shadow .2s}
-.model:hover{transform:scale(1.02);box-shadow:0 10px 24px rgba(10,55,108,.12)}
-.model:active{transform:scale(.98)}
+a.pill:hover{background:var(--gold);}
 .model:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .model .w{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:12px;line-height:1.05;text-align:center}
 .model b{font-family:var(--f-display);color:var(--navy);font-size:16px;font-weight:800;display:block}
 .model small{color:var(--muted);font-size:13px}
 .pill{font-family:var(--f-display);font-weight:800;font-size:12px;padding:6px 10px;border-radius:999px;background:var(--gold-soft);color:var(--navy);white-space:nowrap}
+.acts{display:grid;gap:6px;justify-items:stretch;text-align:center}
+a.pill{text-decoration:none}
+a.pill:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .pill.wait{background:var(--paper);color:var(--muted);border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -183,49 +185,49 @@ details div{margin-top:10px;color:var(--ink);font-size:15px;display:grid;gap:6px
   <div class="title">
     <span class="eyebrow">Hướng dẫn sử dụng</span>
     <h1>Chọn máy của bạn</h1>
-    <p>Mã máy in trên tem thông số dán ở hông máy, ví dụ TSV-1100-32A. Bấm vào máy để mở file hướng dẫn (PDF, khoảng 3 MB).</p>
+    <p>Mã máy in trên tem thông số dán ở hông máy, ví dụ TSV-1100-32A. Bấm Xem PDF để mở file hướng dẫn (khoảng 3 MB). Video hướng dẫn sẽ có sớm.</p>
   </div>
   <div class="models">
-    <a class="model" href="hdsd/HDSD-TRAM-SAC-400W.pdf" target="_blank" rel="noopener">
+    <div class="model">
       <span class="w" aria-hidden="true">400<br>W</span>
       <span><b>TSV-400-10A</b><small>400W · 120Wh · 2 ổ AC 220V</small></span>
-      <span class="pill">Xem PDF</span>
-    </a>
-    <a class="model" href="hdsd/HDSD-TRAM-SAC-400W.pdf" target="_blank" rel="noopener">
+      <span class="acts"><a class="pill" href="hdsd/HDSD-TRAM-SAC-400W.pdf" target="_blank" rel="noopener">Xem PDF</a><span class="pill wait" data-video="">Video sắp có</span></span>
+    </div>
+    <div class="model">
       <span class="w" aria-hidden="true">400<br>W</span>
       <span><b>TSV-400-20A</b><small>400W · 230Wh · 2 ổ AC 220V</small></span>
-      <span class="pill">Xem PDF</span>
-    </a>
-    <a class="model" href="hdsd/HDSD-TRAM-SAC-500W.pdf" target="_blank" rel="noopener">
+      <span class="acts"><a class="pill" href="hdsd/HDSD-TRAM-SAC-400W.pdf" target="_blank" rel="noopener">Xem PDF</a><span class="pill wait" data-video="">Video sắp có</span></span>
+    </div>
+    <div class="model">
       <span class="w" aria-hidden="true">500<br>W</span>
       <span><b>TSV-500-12A</b><small>500W · 140Wh · 2 ổ AC 220V</small></span>
-      <span class="pill">Xem PDF</span>
-    </a>
-    <a class="model" href="hdsd/HDSD-TRAM-SAC-500W.pdf" target="_blank" rel="noopener">
+      <span class="acts"><a class="pill" href="hdsd/HDSD-TRAM-SAC-500W.pdf" target="_blank" rel="noopener">Xem PDF</a><span class="pill wait" data-video="">Video sắp có</span></span>
+    </div>
+    <div class="model">
       <span class="w" aria-hidden="true">500<br>W</span>
       <span><b>TSV-500-22A</b><small>500W · 250Wh · 2 ổ AC 220V</small></span>
-      <span class="pill">Xem PDF</span>
-    </a>
-    <a class="model" href="hdsd/HDSD-TRAM-SAC-600W.pdf" target="_blank" rel="noopener">
+      <span class="acts"><a class="pill" href="hdsd/HDSD-TRAM-SAC-500W.pdf" target="_blank" rel="noopener">Xem PDF</a><span class="pill wait" data-video="">Video sắp có</span></span>
+    </div>
+    <div class="model">
       <span class="w" aria-hidden="true">600<br>W</span>
       <span><b>TSV-600-32A</b><small>600W · 350Wh · 2 ổ AC 220V</small></span>
-      <span class="pill">Xem PDF</span>
-    </a>
-    <a class="model" href="hdsd/HDSD-TRAM-SAC-1100W.pdf" target="_blank" rel="noopener">
+      <span class="acts"><a class="pill" href="hdsd/HDSD-TRAM-SAC-600W.pdf" target="_blank" rel="noopener">Xem PDF</a><span class="pill wait" data-video="">Video sắp có</span></span>
+    </div>
+    <div class="model">
       <span class="w" aria-hidden="true">1100<br>W</span>
       <span><b>TSV-1100-32A</b><small>1100W · 380Wh · 3 ổ AC 220V</small></span>
-      <span class="pill">Xem PDF</span>
-    </a>
-    <a class="model" href="hdsd/HDSD-TRAM-SAC-1600W.pdf" target="_blank" rel="noopener">
+      <span class="acts"><a class="pill" href="hdsd/HDSD-TRAM-SAC-1100W.pdf" target="_blank" rel="noopener">Xem PDF</a><span class="pill wait" data-video="">Video sắp có</span></span>
+    </div>
+    <div class="model">
       <span class="w" aria-hidden="true">1600<br>W</span>
       <span><b>TSV-1600-60A</b><small>1600W · 666Wh · 4 ổ AC 220V</small></span>
-      <span class="pill">Xem PDF</span>
-    </a>
-    <a class="model" href="hdsd/HDSD-TRAM-SAC-3000W.pdf" target="_blank" rel="noopener">
+      <span class="acts"><a class="pill" href="hdsd/HDSD-TRAM-SAC-1600W.pdf" target="_blank" rel="noopener">Xem PDF</a><span class="pill wait" data-video="">Video sắp có</span></span>
+    </div>
+    <div class="model">
       <span class="w" aria-hidden="true">3000<br>W</span>
       <span><b>Trạm sạc 3000W</b><small>3000W · 220V</small></span>
-      <span class="pill">Xem PDF</span>
-    </a>
+      <span class="acts"><a class="pill" href="hdsd/HDSD-TRAM-SAC-3000W.pdf" target="_blank" rel="noopener">Xem PDF</a><span class="pill wait" data-video="">Video sắp có</span></span>
+    </div>
   </div>
   <p class="hint" style="margin-top:14px">Không thấy máy của bạn hoặc file chưa mở được? Nhắn Zalo 0926.372.001, shop gửi hướng dẫn ngay.</p>
 </section>
@@ -341,7 +343,8 @@ details div{margin-top:10px;color:var(--ink);font-size:15px;display:grid;gap:6px
 <script>
 (function(){
   var views={home:'v-home','kich-hoat':'v-kich-hoat','bao-loi':'v-bao-loi','hdsd':'v-hdsd'};
-  /* HDSD: may nao co file thi doi data-ready="1" */
+  /* HDSD video: dien link vao data-video thi nut tu doi thanh Xem video */
+  document.querySelectorAll('[data-video]').forEach(function(v){var u=v.getAttribute('data-video'); if(u){var a=document.createElement('a'); a.className='pill'; a.href=u; a.target='_blank'; a.rel='noopener'; a.textContent='Xem video'; v.replaceWith(a);}});
   document.querySelectorAll('.model').forEach(function(a){ if(a.getAttribute('data-ready')==='1'){ a.href=a.getAttribute('data-pdf'); var p=a.querySelector('.pill'); p.className='pill'; p.textContent='Xem PDF'; } });
   var cur='home';
   function show(name,back){
