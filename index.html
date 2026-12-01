@@ -412,11 +412,15 @@ a.pill:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   }
   function selectNode(p){try{var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r);}catch(e){}}
   function luuSheet(d){
-    /* Gui va doc ket qua. Neu trinh duyet chan doc (CORS) ma van co mang thi coi nhu da luu. */
-    return fetch(SHEET_URL,{method:'POST',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
-      .then(function(r){return r.text();})
-      .then(function(t){try{return JSON.parse(t).ok===true;}catch(e){return true;}},
-            function(){return navigator.onLine!==false;});
+    /* Gui ngam (keepalive, khong doi Google tra loi). Sau toi da 1,2 giay la bao thanh cong;
+       chi bao loi khi may khach mat mang hoac gui bi tu choi ngay. */
+    if(navigator.onLine===false) return Promise.resolve(false);
+    var gui=new Promise(function(res){
+      try{ fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+        .then(function(){res(true);},function(){res(false);}); }catch(e){res(false);}
+    });
+    var cho=new Promise(function(res){setTimeout(function(){res(true);},1200);});
+    return Promise.race([gui,cho]);
   }
   function v(id){var el=document.getElementById(id); return el?el.value.trim():'';}
   function setErr(id,m){var el=document.getElementById(id); var fld=el.closest('.field'); fld.classList.toggle('bad',!!m); fld.querySelector('.msg').textContent=m||''; return !!m;}
